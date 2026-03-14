@@ -4,6 +4,8 @@ DevFocus is a terminal productivity tracker designed for developers.
 
 Track coding time, habits, and progress directly from the command line.
 
+https://asciinema.org/a/f8bhgSHT51bvjyDI
+
 ## Features
 
 - Track activities from the terminal
