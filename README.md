@@ -20,10 +20,7 @@ https://asciinema.org/a/f8bhgSHT51bvjyDI
 
 ## Installation
 
-Build from source:
-
 ```bash
-git clone https://github.com/YOUR_USERNAME/devfocus.git
+git clone https://github.com/adarsh0011/devfocus.git
 cd devfocus
-go build -o devfocus
-sudo mv devfocus /usr/local/bin/
+./scripts/install.sh
