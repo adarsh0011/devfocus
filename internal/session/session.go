@@ -176,3 +176,87 @@ func GetHeatmapData() (map[string]int, error) {
 
 	return data, nil
 }
+/* GetStreak is the function that has streak feature functionality */
+func GetStreak() (int, int, error) {
+
+	database := db.GetDB()
+
+	query := `
+	SELECT DISTINCT date(start_time)
+	FROM sessions
+	WHERE duration IS NOT NULL
+	ORDER BY date(start_time)
+	`
+
+	rows, err := database.Query(query)
+	if err != nil {
+		return 0, 0, err
+	}
+	defer rows.Close()
+
+	var dates []string
+
+	for rows.Next() {
+		var d string
+		err := rows.Scan(&d)
+		if err != nil {
+			return 0, 0, err
+		}
+		dates = append(dates, d)
+	}
+
+	if len(dates) == 0 {
+		return 0, 0, nil
+	}
+
+	current := 1
+	best := 1
+	temp := 1
+
+	for i := 1; i < len(dates); i++ {
+
+		prev, _ := time.Parse("2006-01-02", dates[i-1])
+		curr, _ := time.Parse("2006-01-02", dates[i])
+
+		diff := curr.Sub(prev).Hours() / 24
+
+		if diff == 1 {
+			temp++
+		} else {
+			temp = 1
+		}
+
+		if temp > best {
+			best = temp
+		}
+	}
+
+	last, _ := time.Parse("2006-01-02", dates[len(dates)-1])
+	today := time.Now()
+
+	if today.Sub(last).Hours()/24 <= 1 {
+		current = temp
+	} else {
+		current = 0
+	}
+
+	return current, best, nil
+}
+/* QuickSession function */ 
+
+func QuickSession(activity string, minutes int) error {
+
+	database := db.GetDB()
+
+	end := time.Now()
+	start := end.Add(-time.Duration(minutes) * time.Minute)
+
+	query := `
+	INSERT INTO sessions(activity, start_time, end_time, duration)
+	VALUES (?, ?, ?, ?)
+	`
+
+	_, err := database.Exec(query, activity, start, end, minutes)
+
+	return err
+}

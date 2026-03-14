@@ -15,18 +15,22 @@ import (
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
 	Use:   "devfocus",
-	Short: "A brief description of your application",
-	Long: `A longer description that spans multiple lines and likely contains
-examples and usage of using your application. For example:
+	Short: "A developer productivity tracker for the terminal",
+	Long: `DevFocus is a terminal productivity tracker designed for developers.
 
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
-	// Uncomment the following line if your bare application
-	// has an action associated with it:
-	// Run: func(cmd *cobra.Command, args []string) { },
+Track time spent on coding, learning, or other activities directly
+from your terminal and visualize your progress with stats, streaks,
+and a GitHub-style heatmap.
+
+Examples:
+
+  devfocus start coding
+  devfocus stop
+  devfocus quick coding 30
+  devfocus stats
+  devfocus heatmap
+`,
 }
-
 // Execute adds all child commands to the root command and sets flags appropriately.
 // This is called by main.main(). It only needs to happen once to the rootCmd.
 func Execute() {
@@ -45,7 +49,6 @@ func init() {
 
 	// Cobra also supports local flags, which will only run
 	// when this action is called directly.
-	rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
 }
 
 
